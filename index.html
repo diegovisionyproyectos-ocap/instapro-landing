@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INSTAPRO – Instalaciones Profesionales en El Salvador</title>
+  <!-- Meta Pixel Space -->
+  <!-- META PIXEL CODE HERE -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --yellow: #FFC300;
+      --blue: #1F1FBF;
+      --red: #E50914;
+      --black: #000000;
+      --gray: #D9D9D9;
+      --dark: #070710;
+      --dark2: #0D0D1A;
+      --dark3: #11111F;
+      --text-muted: #8888aa;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 99px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 7, 16, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-slot {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(255,195,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: rgba(255,195,0,0.5);
+      letter-spacing: 0.5px;
+      text-align: center;
+      line-height: 1.2;
+      transition: border-color 0.3s;
+      font-family: 'DM Sans', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .logo-text span { color: var(--yellow); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--black) !important;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      font-size: 14px !important;
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(255,195,0,0.3);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 5% 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Radial gradient focal glow */
+    .hero-glow {
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 700px;
+      background: radial-gradient(ellipse at center, rgba(31,31,191,0.35) 0%, rgba(255,195,0,0.08) 40%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-glow2 {
+      position: absolute;
+      bottom: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(229,9,20,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 80%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 920px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,195,0,0.1);
+      border: 1px solid rgba(255,195,0,0.25);
+      border-radius: 99px;
+      padding: 6px 16px;
+      margin-bottom: 32px;
+      font-size: 13px;
+      color: var(--yellow);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--yellow);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 7vw, 88px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero-title .line1 { display: block; color: #fff; }
+    .hero-title .line2 {
+      display: block;
+      background: linear-gradient(135deg, var(--yellow) 0%, #ff9900 50%, var(--yellow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: rgba(255,255,255,0.55);
+      max-width: 580px;
+      margin: 0 auto 48px;
+      line-height: 1.65;
+      font-weight: 300;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--yellow);
+      color: var(--black);
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.25s;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.2px;
+      box-shadow: 0 0 0 0 rgba(255,195,0,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 50px rgba(255,195,0,0.35);
+    }
+
+    .btn-primary svg { flex-shrink: 0; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.25s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Floating icons */
+    .hero-icons {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .fi {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      animation: floatIcon 6s ease-in-out infinite;
+    }
+
+    .fi-1 { top: 18%; left: 8%; background: rgba(31,31,191,0.3); border: 1px solid rgba(31,31,191,0.5); animation-delay: 0s; }
+    .fi-2 { top: 30%; right: 9%; background: rgba(255,195,0,0.15); border: 1px solid rgba(255,195,0,0.3); animation-delay: 1s; }
+    .fi-3 { bottom: 28%; left: 6%; background: rgba(229,9,20,0.15); border: 1px solid rgba(229,9,20,0.3); animation-delay: 2s; }
+    .fi-4 { top: 55%; right: 7%; background: rgba(31,31,191,0.2); border: 1px solid rgba(31,31,191,0.4); animation-delay: 0.5s; }
+    .fi-5 { bottom: 20%; right: 12%; background: rgba(255,195,0,0.1); border: 1px solid rgba(255,195,0,0.2); animation-delay: 1.5s; }
+    .fi-6 { top: 22%; left: 20%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); animation-delay: 2.5s; width: 36px; height: 36px; font-size: 16px; border-radius: 8px; }
+    .fi-7 { bottom: 35%; left: 14%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); animation-delay: 3s; width: 36px; height: 36px; font-size: 16px; border-radius: 8px; }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      33% { transform: translateY(-12px) rotate(3deg); }
+      66% { transform: translateY(-6px) rotate(-2deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stats bar */
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      animation: fadeUp 0.8s 0.5s ease both;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-div {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* ─── SECTIONS COMMON ─── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-pad {
+      padding: 120px 5%;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-weight: 300;
+      max-width: 520px;
+    }
+
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ─── SERVICES ─── */
+    #servicios {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 36px 32px;
+      transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at top left, rgba(255,195,0,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .service-card:hover {
+      background: rgba(255,195,0,0.04);
+      border-color: rgba(255,195,0,0.2);
+      transform: translateY(-6px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover::after { opacity: 1; }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255,195,0,0.1);
+      border: 1px solid rgba(255,195,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 24px;
+      transition: all 0.35s;
+    }
+
+    .service-card:hover .service-icon {
+      background: rgba(255,195,0,0.18);
+      border-color: rgba(255,195,0,0.4);
+      transform: scale(1.1);
+    }
+
+    .service-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .service-arrow {
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      opacity: 0;
+      transition: all 0.35s;
+      transform: translateX(-8px);
+    }
+
+    .service-card:hover .service-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ─── AUDIOVISUALES ─── */
+    #audiovisuales {
+      background: var(--dark);
+      overflow: hidden;
+    }
+
+    .av-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .av-visual {
+      position: relative;
+      aspect-ratio: 4/3;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a0a1a 0%, #111130 100%);
+      border: 1px solid rgba(31,31,191,0.3);
+    }
+
+    .av-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Auditorio illustration */
+    .stage-floor {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(0deg, rgba(31,31,191,0.25) 0%, transparent 100%);
+    }
+
+    .stage-screen {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 38%;
+      background: linear-gradient(135deg, rgba(31,31,191,0.6), rgba(255,195,0,0.2));
+      border-radius: 6px;
+      border: 2px solid rgba(255,195,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px rgba(31,31,191,0.5), 0 0 120px rgba(31,31,191,0.2);
+    }
+
+    .stage-screen-inner {
+      font-size: 36px;
+      filter: drop-shadow(0 0 20px rgba(255,195,0,0.6));
+    }
+
+    /* Light beams */
+    .light-beam {
+      position: absolute;
+      bottom: 40%;
+      width: 2px;
+      height: 0;
+      background: linear-gradient(0deg, rgba(255,195,0,0.6) 0%, transparent 100%);
+      transform-origin: bottom center;
+      animation: beamAnim 3s ease-in-out infinite alternate;
+    }
+
+    .lb-1 { left: 20%; transform: rotate(-25deg); animation-delay: 0s; }
+    .lb-2 { left: 30%; transform: rotate(-10deg); animation-delay: 0.4s; }
+    .lb-3 { right: 30%; transform: rotate(10deg); animation-delay: 0.8s; }
+    .lb-4 { right: 20%; transform: rotate(25deg); animation-delay: 1.2s; }
+
+    @keyframes beamAnim {
+      from { height: 0; opacity: 0; }
+      to { height: 55%; opacity: 1; }
+    }
+
+    /* Speakers */
+    .spk {
+      position: absolute;
+      bottom: 28%;
+      width: 28px;
+      height: 48px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+    }
+
+    .spk-l { left: 8%; }
+    .spk-r { right: 8%; }
+
+    /* Seats rows */
+    .seats-row {
+      position: absolute;
+      display: flex;
+      gap: 6px;
+    }
+
+    .seat {
+      width: 10px;
+      height: 14px;
+      background: rgba(31,31,191,0.5);
+      border-radius: 3px 3px 0 0;
+      border: 1px solid rgba(31,31,191,0.8);
+    }
+
+    .sr-1 { bottom: 22%; left: 50%; transform: translateX(-50%); }
+    .sr-2 { bottom: 14%; left: 50%; transform: translateX(-50%); }
+    .sr-3 { bottom: 6%; left: 50%; transform: translateX(-50%); }
+
+    .av-badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: rgba(255,195,0,0.15);
+      border: 1px solid rgba(255,195,0,0.3);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--yellow);
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+    }
+
+    .av-content { }
+
+    .av-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .av-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      transition: all 0.3s;
+    }
+
+    .av-feature:hover {
+      background: rgba(31,31,191,0.08);
+      border-color: rgba(31,31,191,0.3);
+    }
+
+    .av-feat-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .av-feat-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .av-feat-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ─── BENEFITS ─── */
+    #beneficios {
+      background: var(--dark3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    .benefit-card {
+      padding: 32px 28px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .benefit-card:hover {
+      background: rgba(31,31,191,0.08);
+      border-color: rgba(31,31,191,0.3);
+      transform: translateY(-4px);
+    }
+
+    .benefit-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .benefit-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .benefit-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── PROCESS ─── */
+    #proceso {
+      background: var(--dark2);
+    }
+
+    .process-wrap {
+      max-width: 860px;
+      margin: 64px auto 0;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .step-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      border: 2px solid var(--yellow);
+      background: rgba(255,195,0,0.08);
+      color: var(--yellow);
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .step-line {
+      width: 2px;
+      flex: 1;
+      min-height: 60px;
+      background: linear-gradient(180deg, rgba(255,195,0,0.4), rgba(255,195,0,0.05));
+      margin-top: 0;
+    }
+
+    .step:last-child .step-line { display: none; }
+
+    .step-content {
+      padding: 0 0 60px 0;
+      flex: 1;
+    }
+
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      margin-top: 14px;
+    }
+
+    .step-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .step-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      background: rgba(255,195,0,0.08);
+      border: 1px solid rgba(255,195,0,0.15);
+      color: var(--yellow);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonios {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .testi-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.3s;
+    }
+
+    .testi-card:hover {
+      border-color: rgba(255,195,0,0.2);
+      transform: translateY(-4px);
+    }
+
+    .testi-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 20px;
+    }
+
+    .star { color: var(--yellow); font-size: 16px; }
+
+    .testi-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testi-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      font-family: 'Syne', sans-serif;
+    }
+
+    .testi-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .testi-role {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ─── CTA FINAL ─── */
+    #cta {
+      position: relative;
+      padding: 160px 5%;
+      text-align: center;
+      overflow: hidden;
+      background: var(--dark3);
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-bg-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(31,31,191,0.3) 0%, rgba(255,195,0,0.08) 40%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-inner { position: relative; z-index: 1; }
+
+    .cta-title {
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .cta-sub {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 48px;
+      line-height: 1.65;
+    }
+
+    .btn-hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--yellow);
+      color: var(--black);
+      padding: 20px 40px;
+      border-radius: 14px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      text-decoration: none;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-hero-cta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 80px rgba(255,195,0,0.4);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #000;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 60px 5% 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {}
+
+    .footer-tagline {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      max-width: 240px;
+      line-height: 1.6;
+    }
+
+    .footer-links-group { }
+
+    .footer-group-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: #fff; }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 12px;
+    }
+
+    .footer-contact-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255,195,0,0.1);
+      border: 1px solid rgba(255,195,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-badge {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .wa-float {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: all 0.3s;
+      animation: waPulse 2.5s ease-in-out infinite;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 12px 40px rgba(37,211,102,0.5);
+    }
+
+    .wa-float svg {
+      width: 32px;
+      height: 32px;
+      fill: #fff;
+    }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 8px 30px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 8px 30px rgba(37,211,102,0.4), 0 0 0 12px rgba(37,211,102,0); }
+    }
+
+    .wa-tooltip {
+      position: absolute;
+      right: 72px;
+      white-space: nowrap;
+      background: rgba(0,0,0,0.85);
+      color: #fff;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+    }
+
+    .wa-float:hover .wa-tooltip { opacity: 1; }
+
+    /* ─── ACCENT LINE ─── */
+    .accent-line {
+      display: inline-block;
+      width: 48px;
+      height: 3px;
+      background: var(--yellow);
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    /* ─── REVEAL ANIMATION ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .fi { display: none; }
+      .av-inner { grid-template-columns: 1fr; gap: 48px; }
+      .av-visual { aspect-ratio: 16/10; }
+      .step { gap: 24px; }
+      .footer-top { flex-direction: column; }
+    }
+
+    @media (max-width: 600px) {
+      .section-pad { padding: 80px 6%; }
+      .hero-title { letter-spacing: -1px; }
+      .hero-stats { gap: 24px; }
+      .stat-div { display: none; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .cta-title { letter-spacing: -1px; }
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7,7,16,0.97);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover { color: var(--yellow); }
+
+    .mobile-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 28px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.5);
+      background: none;
+      border: none;
+      transition: color 0.2s;
+    }
+
+    .mobile-close:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#servicios" onclick="toggleMenu()">Servicios</a>
+  <a href="#audiovisuales" onclick="toggleMenu()">Audiovisuales</a>
+  <a href="#beneficios" onclick="toggleMenu()">Beneficios</a>
+  <a href="#proceso" onclick="toggleMenu()">Proceso</a>
+  <a href="https://wa.me/50370547633?text=Hola,%20necesito%20una%20cotización" target="_blank" style="color: #FFC300; font-size:22px;">Cotizar por WhatsApp →</a>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-slot">LOGO<br>AQUÍ</div>
+    <span class="logo-text">INSTA<span>PRO</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#audiovisuales">Audiovisuales</a></li>
+    <li><a href="#beneficios">¿Por qué nosotros?</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="https://wa.me/50370547633?text=Hola,%20necesito%20una%20cotización" target="_blank" class="nav-cta">Cotizar ahora</a></li>
+  </ul>
+  <div class="nav-hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <!-- Floating icons -->
+  <div class="hero-icons">
+    <div class="fi fi-1">⚡</div>
+    <div class="fi fi-2">❄️</div>
+    <div class="fi fi-3">🔒</div>
+    <div class="fi fi-4">🎬</div>
+    <div class="fi fi-5">💡</div>
+    <div class="fi fi-6">🔧</div>
+    <div class="fi fi-7">📡</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🇸🇻 El Salvador · Técnicos Certificados</div>
+    <h1 class="hero-title">
+      <span class="line1">Instalaciones</span>
+      <span class="line2">profesionales</span>
+      <span class="line1">en El Salvador</span>
+    </h1>
+    <p class="hero-subtitle">
+      Electricidad, aire acondicionado, cámaras, audiovisuales y remodelaciones con técnicos certificados. Respuesta rápida y garantía en cada trabajo.
+    </p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/50370547633?text=Hola,%20necesito%20una%20cotización" target="_blank" class="btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.862L.057 23.428l5.741-1.508A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.371l-.358-.213-3.408.896.91-3.327-.235-.373A9.818 9.818 0 012.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+      <a href="#servicios" class="btn-secondary">
+        Ver servicios ↓
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Proyectos completados</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Servicios especializados</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <div class="stat-num">24h</div>
+        <div class="stat-label">Tiempo de respuesta</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Garantía en trabajos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="section-pad">
+  <div class="services-header reveal">
+    <div class="section-label">Nuestros servicios</div>
+    <h2 class="section-title">Todo lo que tu hogar<br>o empresa necesita</h2>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">Instalaciones eléctricas</div>
+      <div class="service-desc">Cableado, tableros eléctricos, tomas, iluminación y toda clase de trabajo eléctrico residencial y comercial.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">❄️</div>
+      <div class="service-name">Aire acondicionado</div>
+      <div class="service-desc">Instalación, mantenimiento y reparación de sistemas de aire acondicionado residencial y comercial.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">🔒</div>
+      <div class="service-name">Cámaras de seguridad</div>
+      <div class="service-desc">Sistemas CCTV, cámaras IP, grabación en la nube e instalación profesional para hogares y empresas.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">🏗️</div>
+      <div class="service-name">Drywall y remodelaciones</div>
+      <div class="service-desc">Construcción en drywall, tabiques divisorios, cielos falsos y remodelaciones integrales.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">💡</div>
+      <div class="service-name">Iluminación profesional</div>
+      <div class="service-desc">Diseño e instalación de iluminación LED, decorativa y arquitectónica para interiores y exteriores.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">🌿</div>
+      <div class="service-name">Jardinería y mantenimiento</div>
+      <div class="service-desc">Diseño de jardines, podas, mantenimiento de áreas verdes y landscaping para propiedades.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal" style="border-color: rgba(255,195,0,0.15); background: rgba(255,195,0,0.03);">
+      <div class="service-icon" style="background: rgba(255,195,0,0.15); border-color: rgba(255,195,0,0.35);">🎬</div>
+      <div class="service-name">Instalaciones audiovisuales</div>
+      <div class="service-desc">Pantallas LED, sistemas de sonido e iluminación profesional para auditorios, iglesias y salas de conferencia.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AUDIOVISUALES -->
+<section id="audiovisuales" class="section-pad">
+  <div class="av-inner">
+
+    <div class="av-visual reveal">
+      <div class="av-stage">
+        <div class="stage-floor"></div>
+        <div class="stage-screen">
+          <span class="stage-screen-inner">🎬</span>
+        </div>
+        <div class="light-beam lb-1"></div>
+        <div class="light-beam lb-2"></div>
+        <div class="light-beam lb-3"></div>
+        <div class="light-beam lb-4"></div>
+        <div class="spk spk-l"></div>
+        <div class="spk spk-r"></div>
+        <div class="seats-row sr-1">
+          <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+          <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+          <div class="seat"></div><div class="seat"></div>
+        </div>
+        <div class="seats-row sr-2">
+          <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+          <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+          <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+          <div class="seat"></div>
+        </div>
+        <div class="seats-row sr-3">
+          <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+          <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+          <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+          <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+        </div>
+      </div>
+      <div class="av-badge">⭐ Servicio Premium</div>
+    </div>
+
+    <div class="av-content reveal">
+      <div class="section-label">Especialidad destacada</div>
+      <h2 class="section-title">Soluciones<br>audiovisuales<br>profesionales</h2>
+      <p class="section-sub" style="margin-top: 20px;">
+        Transformamos auditorios, iglesias y salas de conferencia en espacios tecnológicos de alto nivel con equipamiento profesional.
+      </p>
+
+      <ul class="av-features">
+        <li class="av-feature">
+          <span class="av-feat-icon">📺</span>
+          <div>
+            <div class="av-feat-title">Pantallas LED y videowalls</div>
+            <div class="av-feat-sub">Instalación y configuración de pantallas de alta resolución para cualquier espacio.</div>
+          </div>
+        </li>
+        <li class="av-feature">
+          <span class="av-feat-icon">🔊</span>
+          <div>
+            <div class="av-feat-title">Sistemas de sonido profesional</div>
+            <div class="av-feat-sub">Diseño acústico, amplificadores, micrófonos y líneas de audio para auditorios.</div>
+          </div>
+        </li>
+        <li class="av-feature">
+          <span class="av-feat-icon">🎭</span>
+          <div>
+            <div class="av-feat-title">Iluminación para auditorios e iglesias</div>
+            <div class="av-feat-sub">Iluminación escénica, focos LED, controladores DMX y efectos especiales.</div>
+          </div>
+        </li>
+        <li class="av-feature">
+          <span class="av-feat-icon">🏛️</span>
+          <div>
+            <div class="av-feat-title">Salas de conferencia y eventos</div>
+            <div class="av-feat-sub">Sistemas de videoconferencia, proyección y control centralizado de sala.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section id="beneficios" class="section-pad">
+  <div class="text-center reveal">
+    <div class="section-label">¿Por qué elegirnos?</div>
+    <h2 class="section-title">Por qué elegir<br>INSTAPRO</h2>
+    <p class="section-sub" style="margin-top: 16px;">
+      Comprometidos con la excelencia técnica y la satisfacción de cada cliente.
+    </p>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <span class="benefit-icon">🎓</span>
+      <div class="benefit-title">Técnicos certificados</div>
+      <div class="benefit-desc">Personal calificado y con experiencia comprobada en cada especialidad.</div>
+    </div>
+    <div class="benefit-card reveal">
+      <span class="benefit-icon">⚡</span>
+      <div class="benefit-title">Respuesta rápida</div>
+      <div class="benefit-desc">Atendemos tu solicitud en menos de 24 horas, sin demoras innecesarias.</div>
+    </div>
+    <div class="benefit-card reveal">
+      <span class="benefit-icon">🛡️</span>
+      <div class="benefit-title">Garantía en cada trabajo</div>
+      <div class="benefit-desc">Respaldamos cada instalación con garantía escrita para tu tranquilidad.</div>
+    </div>
+    <div class="benefit-card reveal">
+      <span class="benefit-icon">🤝</span>
+      <div class="benefit-title">Atención profesional</div>
+      <div class="benefit-desc">Trato respetuoso, puntualidad y comunicación clara durante todo el proceso.</div>
+    </div>
+    <div class="benefit-card reveal">
+      <span class="benefit-icon">🔬</span>
+      <div class="benefit-title">Equipos de alta calidad</div>
+      <div class="benefit-desc">Usamos materiales y equipos de marcas líderes para garantizar durabilidad.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" class="section-pad">
+  <div class="text-center reveal">
+    <div class="section-label">Cómo funciona</div>
+    <h2 class="section-title">Así de simple</h2>
+    <p class="section-sub" style="margin-top: 16px;">
+      En 4 pasos tienes tu instalación lista, con un proceso claro y sin complicaciones.
+    </p>
+  </div>
+
+  <div class="process-wrap">
+    <div class="process-steps">
+
+      <div class="step reveal">
+        <div class="step-left">
+          <div class="step-num">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-tag">💬 WhatsApp</div>
+          <div class="step-title">Escríbenos por WhatsApp</div>
+          <div class="step-desc">Contáctanos directamente describiendo qué tipo de instalación o servicio necesitas. Sin formularios complicados.</div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-left">
+          <div class="step-num">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-tag">📋 Cotización</div>
+          <div class="step-title">Recibes tu cotización</div>
+          <div class="step-desc">Te enviamos un presupuesto detallado, transparente y sin cargos ocultos. Tú decides si avanzamos.</div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-left">
+          <div class="step-num">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-tag">📍 Visita técnica</div>
+          <div class="step-title">Un técnico llega a tu ubicación</div>
+          <div class="step-desc">Nuestro equipo se desplaza hasta donde estás, puntualmente y con todo el equipamiento necesario.</div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-left">
+          <div class="step-num">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-tag">✅ Instalación garantizada</div>
+          <div class="step-title">Instalación profesional garantizada</div>
+          <div class="step-desc">Realizamos el trabajo con los más altos estándares. Entregamos garantía escrita al finalizar cada proyecto.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios" class="section-pad">
+  <div class="text-center reveal">
+    <div class="section-label">Testimonios</div>
+    <h2 class="section-title">Lo que dicen<br>nuestros clientes</h2>
+  </div>
+
+  <div class="testi-grid">
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testi-text">"Excelente servicio. Instalaron el sistema de aire acondicionado en nuestra oficina en tiempo récord. El equipo fue muy profesional y dejó todo perfectamente limpio."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(31,31,191,0.25); border: 1px solid rgba(31,31,191,0.4); color: #8888ff;">CR</div>
+        <div>
+          <div class="testi-name">Carlos Rivas</div>
+          <div class="testi-role">Gerente, Empresa Comercial</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testi-text">"Contratamos a INSTAPRO para el sistema audiovisual completo de nuestra iglesia. Pantallas LED, sonido e iluminación. El resultado superó todas nuestras expectativas."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(229,9,20,0.15); border: 1px solid rgba(229,9,20,0.3); color: #ff6666;">ML</div>
+        <div>
+          <div class="testi-name">Pastor Miguel López</div>
+          <div class="testi-role">Iglesia Centro Familiar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testi-text">"Remodelamos toda la sala de conferencias con drywall e iluminación LED. El trabajo quedó impecable. Definitivamente los volvería a contratar."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(255,195,0,0.15); border: 1px solid rgba(255,195,0,0.3); color: var(--yellow);">AM</div>
+        <div>
+          <div class="testi-name">Andrea Martínez</div>
+          <div class="testi-role">Directora Administrativa</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testi-text">"Las cámaras de seguridad quedaron perfectas. Rápidos, muy amables y el precio fue muy justo. Muy recomendados para cualquier instalación en casa."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(31,31,191,0.2); border: 1px solid rgba(31,31,191,0.3); color: #9999ff;">JH</div>
+        <div>
+          <div class="testi-name">Jorge Hernández</div>
+          <div class="testi-role">Propietario residencial</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testi-text">"La instalación eléctrica de nuestro local comercial quedó perfecta. Cumplieron con los tiempos acordados y el trabajo es de alta calidad. Garantía total."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(229,9,20,0.12); border: 1px solid rgba(229,9,20,0.25); color: #ff8888;">LG</div>
+        <div>
+          <div class="testi-name">Laura Gutiérrez</div>
+          <div class="testi-role">Dueña de local comercial</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testi-text">"Equiparon nuestro auditorio universitario con un sistema audiovisual completo. Profesionalismo de primer nivel. Nuestros eventos ahora lucen increíbles."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: rgba(255,195,0,0.1); border: 1px solid rgba(255,195,0,0.2); color: #ffcc44;">RM</div>
+        <div>
+          <div class="testi-name">Roberto Mejía</div>
+          <div class="testi-role">Coordinador, Universidad</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta">
+  <div class="cta-bg-glow"></div>
+  <div class="cta-inner reveal">
+    <div class="section-label">¿Listo para empezar?</div>
+    <h2 class="cta-title">¿Necesitas una<br>instalación profesional?</h2>
+    <p class="cta-sub">Cotiza sin compromiso. Te respondemos en menos de 24 horas con el mejor precio del mercado.</p>
+    <a href="https://wa.me/50370547633?text=Hola,%20necesito%20una%20cotización%20de%20INSTAPRO" target="_blank" class="btn-hero-cta">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.862L.057 23.428l5.741-1.508A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.371l-.358-.213-3.408.896.91-3.327-.235-.373A9.818 9.818 0 012.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+      HABLAR CON NOSOTROS
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom: 14px; display: inline-flex;">
+        <div class="logo-slot">LOGO<br>AQUÍ</div>
+        <span class="logo-text">INSTA<span>PRO</span></span>
+      </a>
+      <p class="footer-tagline">Servicios técnicos profesionales para hogares, empresas y auditorios en El Salvador.</p>
+    </div>
+
+    <div class="footer-links-group">
+      <div class="footer-group-title">Servicios</div>
+      <ul class="footer-links">
+        <li><a href="#servicios">Electricidad</a></li>
+        <li><a href="#servicios">Aire acondicionado</a></li>
+        <li><a href="#servicios">Cámaras de seguridad</a></li>
+        <li><a href="#servicios">Drywall y remodelaciones</a></li>
+        <li><a href="#audiovisuales">Audiovisuales</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links-group">
+      <div class="footer-group-title">Empresa</div>
+      <ul class="footer-links">
+        <li><a href="#beneficios">¿Por qué INSTAPRO?</a></li>
+        <li><a href="#proceso">Cómo funciona</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links-group">
+      <div class="footer-group-title">Contacto</div>
+      <div class="footer-contact-item">
+        <div class="footer-contact-icon">💬</div>
+        <span>WhatsApp: +503 7054-7633</span>
+      </div>
+      <div class="footer-contact-item">
+        <div class="footer-contact-icon">📍</div>
+        <span>Cobertura en El Salvador</span>
+      </div>
+      <div class="footer-contact-item">
+        <div class="footer-contact-icon">⏰</div>
+        <span>Lun–Sáb, 8am–6pm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 INSTAPRO. Todos los derechos reservados.</div>
+    <div class="footer-badges">
+      <span class="footer-badge">🇸🇻 El Salvador</span>
+      <span class="footer-badge">✅ Técnicos certificados</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/50370547633?text=Hola,%20necesito%20una%20cotización%20de%20INSTAPRO" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <span class="wa-tooltip">¡Cotiza ahora!</span>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.862L.057 23.428l5.741-1.508A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.371l-.358-.213-3.408.896.91-3.327-.235-.373A9.818 9.818 0 012.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/>
+  </svg>
+</a>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+    document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealEls.forEach(el => io.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(7, 7, 16, 0.95)';
+    } else {
+      nav.style.background = 'rgba(7, 7, 16, 0.7)';
+    }
+  });
+
+  // Stagger service cards
+  document.querySelectorAll('.service-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.06}s`;
+  });
+</script>
+
+</body>
+</html>
